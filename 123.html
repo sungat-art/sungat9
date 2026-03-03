@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>«Біз түркілерміз» - Интерактивті тапсырма</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap');
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-image: linear-gradient(rgba(15, 23, 42, 0.5), rgba(15, 23, 42, 0.7)), 
+                              url('https://abai.kz/content/uploads/2022/12/SCSBr7s_7TA.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #f8fafc;
+            min-height: 100vh;
+        }
+
+        .poem-text {
+            font-family: 'Playfair Display', serif;
+            line-height: 1.6;
+            white-space: pre-line;
+            color: #ffffff;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Glassmorphism стилі */
+        .card {
+            background: rgba(15, 23, 42, 0.75);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px -5px rgba(0, 0, 0, 0.5);
+            color: #f8fafc;
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .tab-btn {
+            transition: all 0.3s ease;
+            color: #cbd5e1;
+            font-weight: 700;
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            background: rgba(30, 41, 59, 0.6);
+            margin: 0.2rem;
+            font-size: 0.85rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .tab-btn:hover {
+            background: rgba(59, 130, 246, 0.4);
+            transform: translateY(-1px);
+        }
+
+        .tab-btn.active {
+            color: #ffffff;
+            background: #2563eb;
+            box-shadow: 0 5px 15px rgba(37, 99, 235, 0.4);
+        }
+
+        .turkic-border {
+            border-left: 6px solid #3b82f6;
+        }
+
+        select, textarea {
+            background: rgba(30, 41, 59, 0.8) !important;
+            color: white !important;
+            border: 1px solid rgba(255, 255, 255, 0.2) !important;
+            font-size: 0.95rem;
+        }
+
+        .btn-turkic {
+            background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .btn-turkic:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.5);
+        }
+
+        .animate-fade {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Ықшамдау стилі */
+        h1 { font-size: 2.5rem !important; }
+        h3 { font-size: 1.5rem !important; }
+        .symbol-icon { font-size: 2.5rem; }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-5xl mx-auto">
+        <!-- Header -->
+        <header class="text-center mb-8 animate-fade">
+            <h1 class="font-bold text-white mb-2 drop-shadow-xl tracking-tight">Біз Түркілерміз</h1>
+            <p class="text-base md:text-lg text-blue-300 font-bold italic tracking-wider">Өр Рух пен Асқақ Намыс</p>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="flex flex-wrap gap-1 mb-8 overflow-x-auto justify-center animate-fade" style="animation-delay: 0.1s;">
+            <button onclick="openTab('poem')" id="tab-poem" class="tab-btn active">Өлең мәтіні</button>
+            <button onclick="openTab('infographic')" id="tab-infographic" class="tab-btn">Визуалды концепция</button>
+            <button onclick="openTab('quiz')" id="tab-quiz" class="tab-btn">Тест</button>
+            <button onclick="openTab('matching')" id="tab-matching" class="tab-btn">Көркемдік талдау</button>
+            <button onclick="openTab('pops')" id="tab-pops" class="tab-btn">ПОПС формуласы</button>
+        </nav>
+
+        <!-- Section 1: Poem Text -->
+        <section id="poem" class="tab-content active animate-fade">
+            <div class="card p-6 md:p-10 text-center turkic-border max-w-2xl mx-auto shadow-2xl">
+                <div class="poem-text text-base md:text-xl font-bold italic">
+                    Біз - түркілерміз...
+                    Біз - түркілерміз!
+                    Көк аспандай жарқылдап, күркірерміз,
+                    Көк аспанның бұлтындай сілкінерміз,
+                    Көк бөріден туғанымыз ras болса,
+                    Көк тәңірден қуат ап, бір түлерміз.
+
+                    Кеудемізді билеген асқақ арман,
+                    Тарихымыз дастан боп таста қалған,
+                    Тірсегіміз тілінген кездерде де
+                    Жан жүректі жерім жоқ жасқа малған.
+
+                    Жұтып қойған ғасырлар өктем үнін,
+                    Айға қарап ұлыған көк бөрімін.
+                    Атқа мінсем кетемін аруақтанып,
+                    Арасында желік бар ет-терінің.
+
+                    Атқа мінсем кетемін айбаттанып,
+                    Қылыш көрсем кетемін қайраттанып.
+                    Ғасырлардың бетіне қалқып шыққан,
+                    Біздің халық - бұ да бір қаймақ халық!
+
+                    Намысымдай ешкімге таптатпаған,
+                    Түркістанның күмбезі асқақтаған.
+                    Бабаларым жатыр жоқ бата беріп,
+                    Аруақтар аманатын ақтап бағам.
+
+                    Көк тәңірден көңілге нұр тілерміз,
+                    Көк аспандай әлі де күркірерміз.
+                    Көк бөрілі көк байрақ көкке шықса,
+                    Қай дұшпанның алдында іркілерміз?
+
+                    Біз - түркілерміз!
+                    Біз - түркілерміз!!
+                    Біз - түркілерміз!!!
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Infographic Concept -->
+        <section id="infographic" class="tab-content">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div class="card p-4 shadow-xl hover:scale-105 transition-transform">
+                    <div class="symbol-icon mb-2">🐺</div>
+                    <h4 class="text-base font-bold mb-1 text-blue-400">Көк бөрі мен Көк Тәңір</h4>
+                    <p class="text-xs opacity-90">Көк Тәңірден қуат алып, Көк бөріден тараған текті халықтың киелі символы.</p>
+                </div>
+                <div class="card p-4 shadow-xl hover:scale-105 transition-transform">
+                    <div class="symbol-icon mb-2">🗿</div>
+                    <h4 class="text-base font-bold mb-1 text-blue-400">Тасқа жазылған дастан</h4>
+                    <p class="text-xs opacity-90">Ғасырлар бойы жалғасып келе жатқан тарихымыз тасқа қашалып жазылған (Орхон-Енисей).</p>
+                </div>
+                <div class="card p-4 shadow-xl hover:scale-105 transition-transform">
+                    <div class="symbol-icon mb-2">🕌</div>
+                    <h4 class="text-base font-bold mb-1 text-blue-400">Түркістан мен Баба батасы</h4>
+                    <p class="text-xs opacity-90">Түркістанның асқақ күмбезі мен бабалар аманаты — қасиетті намысымыз.</p>
+                </div>
+                <div class="card p-4 shadow-xl hover:scale-105 transition-transform">
+                    <div class="symbol-icon mb-2">🏇</div>
+                    <h4 class="text-base font-bold mb-1 text-blue-400">Ат үстіндегі айбын</h4>
+                    <p class="text-xs opacity-90">Атқа мінгенде аруақтанып, қайраттанатын жауынгер халықтың қайсар рухы.</p>
+                </div>
+                <div class="card p-4 shadow-xl hover:scale-105 transition-transform">
+                    <div class="symbol-icon mb-2">🚩</div>
+                    <h4 class="text-base font-bold mb-1 text-blue-400">Көк байрақтағы бірлік</h4>
+                    <p class="text-xs opacity-90">Көк бөрілі көк байрақ көтерілгенде, жау алдында іркілмейтін бірлік.</p>
+                </div>
+                <div class="card p-4 shadow-xl hover:scale-105 transition-transform">
+                    <div class="symbol-icon mb-2">⚡</div>
+                    <h4 class="text-base font-bold mb-1 text-blue-400">Көк аспандай күш</h4>
+                    <p class="text-xs opacity-90">Түркілердің рухы аспанның бұлтындай сілкініп, жасындай жарқылдайды.</p>
+                </div>
+            </div>
+            <div class="mt-8 card p-6 border border-blue-500 text-center max-w-xl mx-auto">
+                <p class="text-base mb-4 italic">«Айға қарап ұлыған көк бөрімін» бейнесі нені білдіреді?</p>
+                <div class="flex justify-center gap-3">
+                    <button onclick="showMessage('Дұрыс! Бұл еркіндік символы.')" class="btn-turkic px-5 py-1.5 rounded-full text-sm font-bold">Өрлік пен Еркіндік</button>
+                    <button onclick="showMessage('Қайта ойланыңыз.', 'error')" class="bg-white bg-opacity-10 px-5 py-1.5 rounded-full text-sm font-bold">Қорқыныш</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Quiz (5 Questions) -->
+        <section id="quiz" class="tab-content space-y-4">
+            <div class="card p-6 md:p-8 turkic-border max-w-2xl mx-auto shadow-2xl">
+                <h3 class="text-xl font-bold mb-6 text-center">Білім тексеру (Тест)</h3>
+                <div class="space-y-6 text-sm">
+                    <!-- Q1 -->
+                    <div>
+                        <p class="font-bold mb-3 text-blue-300">1. «Қаймақ халық» метафорасының мағынасы қандай?</p>
+                        <div class="grid gap-2">
+                            <label class="p-3 border border-white border-opacity-10 rounded-xl cursor-pointer hover:bg-white hover:bg-opacity-5 flex items-center transition-all">
+                                <input type="radio" name="q1" value="a" class="mr-3"> Халықтың ең таңдаулы, текті бөлігі
+                            </label>
+                            <label class="p-3 border border-white border-opacity-10 rounded-xl cursor-pointer hover:bg-white hover:bg-opacity-5 flex items-center transition-all">
+                                <input type="radio" name="q1" value="b" class="mr-3"> Көп халықтың бірі
+                            </label>
+                        </div>
+                    </div>
+                    <!-- Q2 -->
+                    <div>
+                        <p class="font-bold mb-3 text-blue-300">2. Автор неліктен «Көк тәңірден қуат ап, бір түлерміз» дейді?</p>
+                        <div class="grid gap-2">
+                            <label class="p-3 border border-white border-opacity-10 rounded-xl cursor-pointer hover:bg-white hover:bg-opacity-5 flex items-center transition-all">
+                                <input type="radio" name="q2" value="a" class="mr-3"> Рухани жаңғыру мен күш-қуатты меңзеу үшін
+                            </label>
+                            <label class="p-3 border border-white border-opacity-10 rounded-xl cursor-pointer hover:bg-white hover:bg-opacity-5 flex items-center transition-all">
+                                <input type="radio" name="q2" value="b" class="mr-3"> Тек табиғат құбылысын айту үшін
+                            </label>
+                        </div>
+                    </div>
+                    <!-- Q3 -->
+                    <div>
+                        <p class="font-bold mb-3 text-blue-300">3. «Тарихымыз дастан боп таста қалған» жолы қай мұраны меңзейді?</p>
+                        <div class="grid gap-2">
+                            <label class="p-3 border border-white border-opacity-10 rounded-xl cursor-pointer hover:bg-white hover:bg-opacity-5 flex items-center transition-all">
+                                <input type="radio" name="q3" value="a" class="mr-3"> Орхон-Енисей ескерткіштері мен көне жазуларды
+                            </label>
+                            <label class="p-3 border border-white border-opacity-10 rounded-xl cursor-pointer hover:bg-white hover:bg-opacity-5 flex items-center transition-all">
+                                <input type="radio" name="q3" value="b" class="mr-3"> Қазіргі заманғы көркем әдебиетті
+                            </label>
+                        </div>
+                    </div>
+                    <!-- Q4 -->
+                    <div>
+                        <p class="font-bold mb-3 text-blue-300">4. «Атқа мінсем кетемін аруақтанып» деген жол оқырманға қандай сезім ұялатады?</p>
+                        <div class="grid gap-2">
+                            <label class="p-3 border border-white border-opacity-10 rounded-xl cursor-pointer hover:bg-white hover:bg-opacity-5 flex items-center transition-all">
+                                <input type="radio" name="q4" value="a" class="mr-3"> Қорқыныш пен үрей сезімін
+                            </label>
+                            <label class="p-3 border border-white border-opacity-10 rounded-xl cursor-pointer hover:bg-white hover:bg-opacity-5 flex items-center transition-all">
+                                <input type="radio" name="q4" value="b" class="mr-3"> Батырлық пен мақтаныш, асқақ рухты
+                            </label>
+                        </div>
+                    </div>
+                    <!-- Q5 -->
+                    <div>
+                        <p class="font-bold mb-3 text-blue-300">5. «Көк бөрілі көк байрақ» тіркесі ненің нышаны?</p>
+                        <div class="grid gap-2">
+                            <label class="p-3 border border-white border-opacity-10 rounded-xl cursor-pointer hover:bg-white hover:bg-opacity-5 flex items-center transition-all">
+                                <input type="radio" name="q5" value="a" class="mr-3"> Түркі халықтарының бірлігі мен еркіндігі
+                            </label>
+                            <label class="p-3 border border-white border-opacity-10 rounded-xl cursor-pointer hover:bg-white hover:bg-opacity-5 flex items-center transition-all">
+                                <input type="radio" name="q5" value="b" class="mr-3"> Тек көне аңыздар жинағының
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center mt-10">
+                    <button onclick="checkQuiz()" class="btn-turkic px-10 py-2 rounded-full font-bold text-lg">Нәтижені тексеру</button>
+                    <div id="quiz-result" class="mt-4 font-bold text-xl hidden text-center"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Matching -->
+        <section id="matching" class="tab-content space-y-4">
+            <div class="card p-6 md:p-10 max-w-2xl mx-auto text-center">
+                <h3 class="text-xl font-bold mb-6 text-blue-300">Көркемдегіш құралдарды талдау</h3>
+                <div class="space-y-4 text-left">
+                    <div class="p-3 card bg-opacity-20 flex flex-col md:flex-row gap-3 items-center border-none shadow-none">
+                        <span class="text-sm italic font-bold flex-1">«Көк аспандай жарқылдап...»</span>
+                        <select id="m1" class="p-1.5 rounded-lg font-bold outline-none w-full md:w-40 text-sm">
+                            <option value="">Таңдаңыз...</option>
+                            <option value="teneu">Теңеу</option>
+                            <option value="metafora">Метафора</option>
+                            <option value="epithet">Эпитет</option>
+                        </select>
+                    </div>
+                    <div class="p-3 card bg-opacity-20 flex flex-col md:flex-row gap-3 items-center border-none shadow-none">
+                        <span class="text-sm italic font-bold flex-1">«Тарихымыз дастан боп таста қалған»</span>
+                        <select id="m2" class="p-1.5 rounded-lg font-bold outline-none w-full md:w-40 text-sm">
+                            <option value="">Таңдаңыз...</option>
+                            <option value="teneu">Теңеу</option>
+                            <option value="metafora">Метафора</option>
+                            <option value="epithet">Эпитет</option>
+                        </select>
+                    </div>
+                    <div class="p-3 card bg-opacity-20 flex flex-col md:flex-row gap-3 items-center border-none shadow-none">
+                        <span class="text-sm italic font-bold flex-1">«Асқақ арман», «Өктем үн»</span>
+                        <select id="m3" class="p-1.5 rounded-lg font-bold outline-none w-full md:w-40 text-sm">
+                            <option value="">Таңдаңыз...</option>
+                            <option value="teneu">Теңеу</option>
+                            <option value="metafora">Метафора</option>
+                            <option value="epithet">Эпитет</option>
+                        </select>
+                    </div>
+                </div>
+                <button onclick="checkMatching()" class="mt-8 btn-turkic px-8 py-2 rounded-xl font-bold">Талдауды аяқтау</button>
+            </div>
+        </section>
+
+        <!-- Section 5: POPS -->
+        <section id="pops" class="tab-content space-y-4">
+            <div class="card p-6 md:p-10 max-w-2xl mx-auto">
+                <h3 class="text-xl font-bold mb-6 text-center text-blue-300">ПОПС формуласы</h3>
+                <div class="grid gap-4">
+                    <textarea id="p-text" class="w-full p-3 rounded-xl outline-none text-sm" rows="1" placeholder="П (Позиция): Менің ойымша бұл өлең..."></textarea>
+                    <textarea id="o-text" class="w-full p-3 rounded-xl outline-none text-sm" rows="1" placeholder="О (Негіздеме): Себебі мен оны..."></textarea>
+                    <textarea id="p2-text" class="w-full p-3 rounded-xl outline-none text-sm" rows="1" placeholder="П (Мысал): Оған өлеңдегі мына жолдар..."></textarea>
+                    <textarea id="s-text" class="w-full p-3 rounded-xl outline-none text-sm" rows="1" placeholder="С (Салдар): Қорытындылай келе..."></textarea>
+                </div>
+                <button onclick="showMessage('Жұмыс сақталды!', 'success')" class="mt-6 btn-turkic px-10 py-2 rounded-full font-bold w-full">Жіберу</button>
+            </div>
+        </section>
+
+        <!-- Feedback UI -->
+        <div id="message-box" class="fixed bottom-6 right-6 max-w-xs w-full bg-slate-900 shadow-2xl rounded-2xl p-4 transform translate-y-96 transition-transform duration-500 border-b-8 border-blue-600 z-50 backdrop-blur-3xl border border-white border-opacity-10">
+            <p id="message-text" class="text-sm font-bold text-white text-center"></p>
+        </div>
+    </div>
+
+    <script>
+        function openTab(tabId) {
+            const contents = document.querySelectorAll('.tab-content');
+            const buttons = document.querySelectorAll('.tab-btn');
+            contents.forEach(content => content.classList.remove('active'));
+            buttons.forEach(btn => btn.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            document.getElementById('tab-' + tabId).classList.add('active');
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        function showMessage(text, type = 'info') {
+            const box = document.getElementById('message-box');
+            const msgText = document.getElementById('message-text');
+            msgText.innerText = text;
+            box.style.borderBottomColor = type === 'error' ? '#dc2626' : '#2563eb';
+            box.classList.remove('translate-y-96');
+            setTimeout(() => { box.classList.add('translate-y-96'); }, 3000);
+        }
+
+        function checkQuiz() {
+            const q1 = document.querySelector('input[name="q1"]:checked');
+            const q2 = document.querySelector('input[name="q2"]:checked');
+            const q3 = document.querySelector('input[name="q3"]:checked');
+            const q4 = document.querySelector('input[name="q4"]:checked');
+            const q5 = document.querySelector('input[name="q5"]:checked');
+
+            if (!q1 || !q2 || !q3 || !q4 || !q5) { 
+                showMessage('Барлық сұраққа жауап беріңіз!', 'error'); 
+                return; 
+            }
+            
+            let score = 0;
+            if (q1.value === 'a') score++;
+            if (q2.value === 'a') score++;
+            if (q3.value === 'a') score++;
+            if (q4.value === 'b') score++;
+            if (q5.value === 'a') score++;
+
+            const result = document.getElementById('quiz-result');
+            result.classList.remove('hidden');
+            result.innerText = `Нәтиже: 5-тен ${score} ұпай.`;
+            
+            if (score === 5) {
+                result.className = 'mt-4 font-bold text-xl text-center text-green-400';
+            } else if (score >= 3) {
+                result.className = 'mt-4 font-bold text-xl text-center text-orange-400';
+            } else {
+                result.className = 'mt-4 font-bold text-xl text-center text-red-400';
+            }
+        }
+
+        function checkMatching() {
+            const m1 = document.getElementById('m1').value;
+            const m2 = document.getElementById('m2').value;
+            const m3 = document.getElementById('m3').value;
+            if (m1 === 'teneu' && m2 === 'metafora' && m3 === 'epithet') showMessage('Бәрі дұрыс!');
+            else showMessage('Талдауда қате бар.', 'error');
+        }
+    </script>
+</body>
+</html>
